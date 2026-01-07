@@ -1,0 +1,90 @@
+openapi: 3.0.3
+info:
+  title: Product Upload API
+  version: 1.0.0
+  description: OpenAPI spec fragment for product creation with file/image upload using multipart/form-data.
+servers:
+  - url: https://api.example.com/v1
+    description: Production server
+tags:
+  - name: products
+    description: Product operations
+paths:
+  /products:
+    post:
+      tags:
+        - products
+      summary: Create a new product with optional image upload
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - name
+                - price
+              properties:
+                name:
+                  type: string
+                  description: Product name
+                description:
+                  type: string
+                  description: Product description
+                price:
+                  type: number
+                  format: double
+                  description: Product price
+                image:
+                  type: string
+                  format: binary
+                  description: Optional product image file (e.g., JPEG, PNG)
+      responses:
+        '201':
+          description: Product created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Product:
+      type: object
+      properties:
+        id:
+          type: string
+          example: prod_123
+        name:
+          type: string
+        description:
+          type: string
+        price:
+          type: number
+          format: double
+        image_url:
+          type: string
+          format: uri
+    Error:
+      type: object
+      properties:
+        code:
+          type: integer
+        message:
+          type: string
+security:
+  - bearerAuth: []
+
+# Notes:
+# - This file adds a /products POST endpoint that accepts multipart/form-data with an optional image using the binary format.
+# - Add or modify fields to match your implementation.
